@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stackly IT Solutions</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+background:#f5f7fb;
+color:#111;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:70px;
+background:#062c30;
+padding:0 6%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+z-index:1000;
+}
+
+/* LOGO */
+
+.logo{
+display:flex;
+align-items:center;
+height:70px;
+}
+
+.logo img{
+height:58px;
+width:auto;
+object-fit:contain;
+}
+
+/* NAVIGATION */
+
+nav{
+display:flex;
+align-items:center;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:16px;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00d2d9;
+}
+
+/* MOBILE MENU */
+
+.menu-btn{
+display:none;
+font-size:28px;
+color:white;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url('p5_11zon.webp');
+
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:0 20px;
+}
+
+.hero-content{
+max-width:900px;
+animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+font-size:70px;
+color:white;
+margin-bottom:20px;
+line-height:1.2;
+}
+
+.hero p{
+font-size:20px;
+color:#ddd;
+margin-bottom:35px;
+line-height:1.8;
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:15px 35px;
+border:none;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+transition:.4s;
+text-decoration:none;
+display:inline-block;
+}
+
+.btn-primary{
+background:#00d2d9;
+color:white;
+}
+
+.btn-secondary{
+background:white;
+color:#111;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+/* SECTION */
+
+section{
+padding:100px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:45px;
+margin-bottom:15px;
+}
+
+.section-title p{
+color:#666;
+font-size:18px;
+line-height:1.7;
+}
+
+/* SERVICES */
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.service-card{
+background:white;
+padding:40px 30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.4s;
+position:relative;
+overflow:hidden;
+}
+
+.service-card::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:5px;
+background:#00d2d9;
+}
+
+.service-card:hover{
+transform:translateY(-10px);
+}
+
+.service-card i{
+font-size:45px;
+color:#00d2d9;
+margin-bottom:20px;
+}
+
+.service-card h3{
+margin-bottom:15px;
+font-size:24px;
+}
+
+.service-card p{
+color:#666;
+line-height:1.8;
+}
+
+/* PROJECT IMAGE */
+
+.project-image{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+/* ABOUT */
+
+.about{
+background:#062c30;
+color:white;
+border-radius:25px;
+padding:50px;
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:20px;
+}
+
+.about h2{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.about p{
+line-height:1.9;
+color:#ddd;
+margin-bottom:20px;
+}
+
+/* PRICING */
+
+.price{
+font-size:40px;
+color:#00d2d9;
+font-weight:bold;
+margin:20px 0;
+}
+
+/* CONTACT */
+
+.contact-box{
+background:white;
+padding:50px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.contact-box form{
+display:grid;
+gap:20px;
+}
+
+.contact-box input,
+.contact-box textarea{
+padding:16px;
+border:1px solid #ddd;
+border-radius:12px;
+font-size:16px;
+outline:none;
+}
+
+.contact-box textarea{
+height:150px;
+resize:none;
+}
+
+/* FOOTER */
+
+.footer{
+background:linear-gradient(135deg,#071326,#0b2d5c);
+color:white;
+padding:70px 8% 30px;
+}
+
+.footer-container{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:60px;
+flex-wrap:wrap;
+}
+
+/* LEFT */
+
+.footer-left{
+flex:1;
+min-width:280px;
+}
+
+.footer-logo{
+width:180px;
+margin-bottom:20px;
+}
+
+.footer-left p{
+font-size:20px;
+line-height:1.8;
+color:#ddd;
+margin-bottom:30px;
+max-width:500px;
+}
+
+/* SOCIAL ICONS */
+
+.social-icons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.social-icons a{
+width:50px;
+height:50px;
+border-radius:50%;
+background:rgba(255,255,255,.12);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-decoration:none;
+font-size:20px;
+transition:.3s;
+}
+
+.social-icons a:hover{
+background:#00d2d9;
+transform:translateY(-5px);
+}
+
+/* RIGHT */
+
+.footer-right{
+min-width:220px;
+}
+
+.footer-right h3{
+font-size:28px;
+margin-bottom:25px;
+}
+
+.footer-right ul{
+list-style:none;
+}
+
+.footer-right ul li{
+margin-bottom:18px;
+}
+
+.footer-right ul li a{
+color:#ddd;
+text-decoration:none;
+font-size:18px;
+transition:.3s;
+}
+
+.footer-right ul li a:hover{
+color:#00d2d9;
+padding-left:5px;
+}
+
+/* BOTTOM */
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.1);
+margin-top:50px;
+padding-top:20px;
+text-align:center;
+}
+
+.footer-bottom p{
+color:#bbb;
+font-size:15px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* TABLET */
+
+@media(max-width:900px){
+
+header{
+padding:0 5%;
+}
+
+.menu-btn{
+display:block;
+}
+
+nav{
+position:absolute;
+top:70px;
+left:0;
+width:100%;
+background:#062c30;
+flex-direction:column;
+padding:20px 0;
+display:none;
+}
+
+nav.active{
+display:flex;
+}
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+.hero-buttons{
+flex-direction:column;
+align-items:center;
+}
+
+.btn{
+width:220px;
+text-align:center;
+}
+
+.section-title h2{
+font-size:34px;
+}
+
+.services-grid{
+grid-template-columns:1fr;
+}
+
+.about{
+padding:30px 20px;
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+.about h2{
+font-size:36px;
+text-align:center;
+}
+
+.about p{
+font-size:15px;
+text-align:center;
+}
+
+.contact-box{
+padding:30px 20px;
+}
+
+.footer{
+padding:60px 6% 25px;
+}
+
+.footer-container{
+flex-direction:column;
+gap:50px;
+}
+
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+.hero h1{
+font-size:34px;
+}
+
+.hero p{
+font-size:15px;
+}
+
+.btn{
+width:100%;
+}
+
+.section-title h2{
+font-size:30px;
+}
+
+.footer{
+padding:50px 20px 20px;
+text-align:center;
+}
+
+.footer-container{
+align-items:center;
+}
+
+.footer-logo{
+width:150px;
+margin:auto;
+margin-bottom:20px;
+}
+
+.footer-left p{
+font-size:16px;
+}
+
+.social-icons{
+justify-content:center;
+}
+
+.social-icons a{
+width:45px;
+height:45px;
+font-size:18px;
+}
+
+.footer-right{
+width:100%;
+}
+
+.footer-right h3{
+font-size:22px;
+}
+
+.footer-right ul li a{
+font-size:16px;
+}
+
+.footer-bottom p{
+font-size:14px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<a href="#" class="logo">
+<img src="image (1) (2).webp" alt="Logo">
+</a>
+
+<div class="menu-btn" id="menu-btn">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+<nav id="navbar">
+
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>Modern Business Solutions</h1>
+
+<p>
+We create premium digital experiences for growing companies with modern
+design, smooth animations, and enterprise-ready systems.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#services" class="btn btn-primary">
+Explore Services
+</a>
+
+<a href="#contact" class="btn btn-secondary">
+Contact Us
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="section-title">
+<h2>Our Services</h2>
+<p>Powerful services designed for modern businesses.</p>
+</div>
+
+<div class="services-grid">
+
+<!-- 1 -->
+
+<div class="service-card">
+<i class="fa-solid fa-laptop-code"></i>
+<h3>Web Development</h3>
+<p>
+Modern responsive websites and advanced web applications
+built using the latest technologies.
+</p>
+</div>
+
+<!-- 2 -->
+
+<div class="service-card">
+<i class="fa-solid fa-mobile-screen"></i>
+<h3>Mobile App Development</h3>
+<p>
+Professional Android and iOS applications with smooth UI
+and powerful backend systems.
+</p>
+</div>
+
+<!-- 3 -->
+
+<div class="service-card">
+<i class="fa-solid fa-chart-line"></i>
+<h3>Digital Marketing</h3>
+<p>
+Grow your audience using SEO, social media marketing,
+Google Ads, and online branding strategies.
+</p>
+</div>
+
+<!-- 4 -->
+
+<div class="service-card">
+<i class="fa-solid fa-cloud"></i>
+<h3>Cloud Solutions</h3>
+<p>
+Secure cloud hosting, server management,
+and scalable infrastructure solutions.
+</p>
+</div>
+
+<!-- 5 -->
+
+<div class="service-card">
+<i class="fa-solid fa-lock"></i>
+<h3>Cyber Security</h3>
+<p>
+Protect websites, applications, and company systems
+from cyber threats and security attacks.
+</p>
+</div>
+
+<!-- 6 -->
+
+<div class="service-card">
+<i class="fa-solid fa-robot"></i>
+<h3>AI Automation</h3>
+<p>
+AI-powered automation systems that improve productivity
+and streamline business operations.
+</p>
+</div>
+
+<!-- 7 -->
+
+<div class="service-card">
+<i class="fa-solid fa-database"></i>
+<h3>Database Management</h3>
+<p>
+Efficient database design, optimization,
+backup systems, and data security solutions.
+</p>
+</div>
+
+<!-- 8 -->
+
+<div class="service-card">
+<i class="fa-solid fa-palette"></i>
+<h3>UI / UX Design</h3>
+<p>
+Beautiful user interface and user experience design
+for websites and mobile applications.
+</p>
+</div>
+
+<!-- 9 -->
+
+<div class="service-card">
+<i class="fa-solid fa-bullhorn"></i>
+<h3>Brand Promotion</h3>
+<p>
+Creative branding and online promotion services
+to increase business visibility and reach.
+</p>
+</div>
+
+<!-- 10 -->
+
+<div class="service-card">
+<i class="fa-solid fa-server"></i>
+<h3>Hosting Services</h3>
+<p>
+Fast, secure, and reliable hosting services
+with technical support and maintenance.
+</p>
+</div>
+
+<!-- 11 -->
+
+<div class="service-card">
+<i class="fa-solid fa-code"></i>
+<h3>Custom Software</h3>
+<p>
+Custom software solutions tailored specifically
+for your business requirements and workflow.
+</p>
+</div>
+
+<!-- 12 -->
+
+<div class="service-card">
+<i class="fa-solid fa-headset"></i>
+<h3>24/7 IT Support</h3>
+<p>
+Reliable technical support and maintenance services
+available anytime for your business.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="section-title">
+
+<h2>Our Projects</h2>
+
+<p>
+Explore some of our latest digital solutions.
+</p>
+
+</div>
+
+<div class="services-grid">
+
+<div class="service-card">
+
+<img src="p4.webp" class="project-image">
+
+<h3>E-Commerce Platform</h3>
+
+<p>
+Modern shopping platform with secure payments.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<img src="p3.webp" class="project-image">
+
+<h3>Business Dashboard</h3>
+
+<p>
+Analytics dashboard for modern companies.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<img src="p2.webp" class="project-image">
+
+<h3>Mobile Banking App</h3>
+
+<p>
+Secure mobile banking application system.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="about">
+
+<div class="about-grid">
+
+<div>
+
+<img src="p1.webp">
+
+</div>
+
+<div>
+
+<h2>Why Choose Stackly?</h2>
+
+<p>
+We combine modern technology, premium design, and
+smooth user experiences to help businesses grow faster.
+</p>
+
+<p>
+Our mission is to create innovative digital experiences
+that help startups and enterprises succeed.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PRICING -->
+
+<section id="pricing">
+
+<div class="section-title">
+
+<h2>Pricing Plans</h2>
+
+<p>
+Affordable plans for businesses of every size.
+</p>
+
+</div>
+
+<div class="services-grid">
+
+<div class="service-card">
+
+<h3>Starter Plan</h3>
+
+<div class="price">₹9,999</div>
+
+<p>
+✔ Responsive Website<br><br>
+✔ Basic SEO<br><br>
+✔ 5 Pages Website<br><br>
+✔ Free Support
+</p>
+
+</div>
+
+<div class="service-card">
+
+<h3>Professional Plan</h3>
+
+<div class="price">₹24,999</div>
+
+<p>
+✔ Premium UI Design<br><br>
+✔ Cloud Hosting<br><br>
+✔ SEO Optimization<br><br>
+✔ Admin Dashboard
+</p>
+
+</div>
+
+<div class="service-card">
+
+<h3>Enterprise Plan</h3>
+
+<div class="price">₹49,999</div>
+
+<p>
+✔ AI Integration<br><br>
+✔ Cyber Security<br><br>
+✔ Full Stack System<br><br>
+✔ 24/7 Support
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="section-title">
+
+<h2>Contact Us</h2>
+
+<p>
+Let's build something amazing together.
+</p>
+
+</div>
+
+<div class="contact-box">
+
+<form>
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<textarea placeholder="Your Message"></textarea>
+
+<button class="btn btn-primary">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<!-- LEFT -->
+
+<div class="footer-left">
+
+<img src="image (1) (2).webp"
+class="footer-logo"
+alt="Stackly Logo">
+
+<p>
+Premium business experiences with modern technology.
+</p>
+
+<div class="social-icons">
+
+<a href="#">
+<i class="fab fa-x-twitter"></i>
+</a>
+
+<a href="#">
+<i class="fab fa-linkedin-in"></i>
+</a>
+
+<a href="#">
+<i class="fab fa-facebook-f"></i>
+</a>
+
+<a href="#">
+<i class="fab fa-instagram"></i>
+</a>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="footer-right">
+
+<h3>Quick Links</h3>
+
+<ul>
+
+<li>
+<a href="#home">Home</a>
+</li>
+
+<li>
+<a href="#services">Services</a>
+</li>
+
+<li>
+<a href="#projects">Projects</a>
+</li>
+
+<li>
+<a href="#about">About</a>
+</li>
+
+<li>
+<a href="#contact">Contact</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- COPYRIGHT -->
+
+<div class="footer-bottom">
+
+<p>
+© 2026 Stackly IT Solutions. All Rights Reserved.
+</p>
+
+</div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* MOBILE MENU */
+
+const menuBtn =
+document.getElementById('menu-btn');
+
+const navbar =
+document.getElementById('navbar');
+
+menuBtn.addEventListener('click', () => {
+
+navbar.classList.toggle('active');
+
+});
+
+/* CONTACT FORM */
+
+const form =
+document.querySelector('form');
+
+form.addEventListener('submit', function(e){
+
+e.preventDefault();
+
+alert('Message Sent Successfully!');
+
+form.reset();
+
+});
+
+</script>
+
+</body>
+</html>
